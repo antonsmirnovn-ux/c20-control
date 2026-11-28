@@ -1,0 +1,16 @@
+name: C20Control
+options:
+  deploymentTarget:
+    iOS: "17.0"
+targets:
+  C20Control:
+    type: application
+    platform: iOS
+    sources: [Sources]
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: com.c20control.remote
+        GENERATE_INFOPLIST_FILE: YES
+        INFOPLIST_KEY_NSLocalNetworkUsageDescription: "Управление колонкой Audio Pro в домашней сети"
+        INFOPLIST_KEY_UILaunchScreen_Generation: YES
+        SWIFT_VERSION: "5.0"
