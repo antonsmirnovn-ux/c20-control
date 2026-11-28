@@ -17,7 +17,11 @@ jobs:
     steps:
       - uses: actions/checkout@v4
       - uses: actions/configure-pages@v5
-      - run: test -s web/index.html
+      - run: |
+          test -s web/index.html
+          base64 -d web/icon.webp.b64 > /tmp/c20-icon.webp
+          convert /tmp/c20-icon.webp web/apple-touch-icon.png
+          test -s web/apple-touch-icon.png
       - uses: actions/upload-pages-artifact@v3
         with:
           name: github-pages
