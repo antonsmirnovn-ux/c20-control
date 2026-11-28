@@ -1,0 +1,16 @@
+name: iOS build
+on:
+  push:
+  workflow_dispatch:
+jobs:
+  build:
+    runs-on: macos-15
+    steps:
+      - uses: actions/checkout@v4
+      - run: brew install xcodegen
+      - run: xcodegen generate
+      - run: xcodebuild -project C20Control.xcodeproj -scheme C20Control -configuration Debug -sdk iphonesimulator -derivedDataPath build CODE_SIGNING_ALLOWED=NO build
+      - uses: actions/upload-artifact@v4
+        with:
+          name: C20Control-simulator
+          path: build/Build/Products/Debug-iphonesimulator/C20Control.app
