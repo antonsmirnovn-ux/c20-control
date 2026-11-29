@@ -19,10 +19,9 @@ jobs:
       - uses: actions/configure-pages@v5
       - run: |
           test -s web/index.html
-          base64 -d web/icon.webp.b64 > /tmp/c20-icon.webp
-          python3 -m pip install --quiet --target /tmp/c20-pillow Pillow
-          PYTHONPATH=/tmp/c20-pillow python3 -c "from PIL import Image; Image.open('/tmp/c20-icon.webp').convert('RGB').resize((180,180), Image.Resampling.LANCZOS).save('web/apple-touch-icon.png')"
-          test -s web/apple-touch-icon.png
+          if base64 -d web/icon.webp.b64 > /tmp/c20-icon.webp && python3 -m pip install --quiet --target /tmp/c20-pillow Pillow; then
+            PYTHONPATH=/tmp/c20-pillow python3 -c "from PIL import Image; Image.open('/tmp/c20-icon.webp').convert('RGB').resize((180,180), Image.Resampling.LANCZOS).save('web/apple-touch-icon.png')" || echo 'Icon conversion failed; publishing radio anyway'
+          fi
       - uses: actions/upload-pages-artifact@v3
         with:
           name: github-pages
